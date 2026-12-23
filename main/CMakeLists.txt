@@ -173,6 +173,10 @@ endif()
 
 if(CONFIG_ESPD_AUDIO_BACKEND_BSP_CODEC STREQUAL "y")
     target_sources(${COMPONENT_LIB} PRIVATE "espd_audio_codec.c")
+    # esp-bsp creates its I2S channels with I2S_CHANNEL_DEFAULT_CONFIG (6 x 240).
+    # __wrap_i2s_new_channel (espd_audio_codec.c) applies the espd DMA sizing
+    # (espd_runtime_config.h / config.txt). Project-wide so the BSP's call binds.
+    idf_build_set_property(LINK_OPTIONS "-Wl,--wrap=i2s_new_channel" APPEND)
 elseif(CONFIG_ESPD_AUDIO_BACKEND_GENERIC_I2S STREQUAL "y")
     target_sources(${COMPONENT_LIB} PRIVATE "espd_audio_generic.c")
 elseif(CONFIG_ESPD_AUDIO_BACKEND_DAC STREQUAL "y")

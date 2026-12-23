@@ -78,6 +78,7 @@ esp_err_t espd_bsp_audio_hw_init(const espd_bsp_audio_hw_params_t *params,
         "io expander");
 #endif
 
+    /* I2S DMA sizing comes from the i2s_new_channel wrap (espd_audio_codec.c). */
     ESP_RETURN_ON_ERROR(bsp_audio_init(&std_cfg), TAG, "bsp_audio_init");
 
     hw->spk = bsp_audio_codec_speaker_init();

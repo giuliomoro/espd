@@ -9,6 +9,7 @@
 #include "espd_config.h"
 #include "espd_runtime_config.h"
 #include "espd_bsp_audio.h"
+#include <driver/i2s_common.h>
 
 static const char *TAG = "espd_audio";
 
@@ -30,6 +31,26 @@ static espd_bsp_audio_codec_cfg_t espd_codec_cfg(int sample_rate,
       .channels = (uint8_t)channels,
       .bits_per_sample = 16,
   };
+}
+
+/*
+ * esp-bsp packages create their I2S channels with I2S_CHANNEL_DEFAULT_CONFIG
+ * (6 x 240 frames: ~30 ms of buffering at 48 kHz). Linked with
+ * -Wl,--wrap=i2s_new_channel (main/CMakeLists.txt) so every channel uses the
+ * espd DMA sizing (audio_dma_desc_num= / audio_dma_frame_num= in config.txt).
+ */
+esp_err_t __real_i2s_new_channel(const i2s_chan_config_t *chan_cfg,
+                                 i2s_chan_handle_t *tx, i2s_chan_handle_t *rx);
+
+esp_err_t __wrap_i2s_new_channel(const i2s_chan_config_t *chan_cfg,
+                                 i2s_chan_handle_t *tx, i2s_chan_handle_t *rx) {
+  i2s_chan_config_t cfg = *chan_cfg;
+
+  cfg.dma_desc_num = (uint32_t)espd_audio_dma_desc_num();
+  cfg.dma_frame_num = (uint32_t)espd_audio_dma_frame_num();
+  ESP_LOGI(TAG, "I2S%d DMA: %lu x %lu frames", (int)cfg.id,
+           (unsigned long)cfg.dma_desc_num, (unsigned long)cfg.dma_frame_num);
+  return __real_i2s_new_channel(&cfg, tx, rx);
 }
 
 esp_err_t espd_audio_init(espd_audio_t **out) {
