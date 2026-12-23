@@ -310,13 +310,15 @@ extern char espd_wifi_password[65];
  * (8000..192000; default CONFIG_ESPD_AUDIO_SAMPLE_RATE). Single source of
  * truth: same value flows into both the audio backend (I2S / codec) and Pd
  * (sys_getsr). If the codec / BSP cannot deliver this rate, audio init fails
- * (better than a silent pitch shift). audio_dma_desc_num=3 — number of DMA
- * buffers (2..16; IDF default 6) audio_dma_frame_num=64 — frames per buffer
+ * (better than a silent pitch shift). audio_dma_desc_num=2 — number of DMA
+ * buffers (2..16; IDF default 6) audio_dma_frame_num=16 — frames per buffer
  * (8..1024; IDF default 240) Output latency ≈ desc_num * frame_num /
- * sample_rate seconds. IDF defaults (6×240, ~30 ms) are conservative; 3×64 (~4
- * ms) is a good low-latency target for typical audio kits. Pd block size is 64
- * samples; 64 frames/buffer matches one block (low latency). Larger frame_num
- * (e.g. 128 or 240) adds headroom for FFT-heavy patches.
+ * sample_rate seconds. IDF defaults (6×240, ~30 ms) are conservative; the 2×16
+ * default (~0.7 ms at 48 kHz) is the lowest-latency setting. Pd block size is
+ * 16 samples (pd-blocksize-16.patch); 16 frames/buffer matches one block. BSP
+ * kits get these values through the i2s_new_channel() wrap in
+ * espd_audio_codec.c. Larger desc_num / frame_num (e.g. 3×64 or 6×240) add
+ * headroom for FFT-heavy patches.
  */
 /* [espdcontrol] message "ip" → list of four float octets 0..255 (STA), or
  * symbol "noip". Message "mac" → list of six float bytes 0..255 (STA), or

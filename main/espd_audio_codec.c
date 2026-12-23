@@ -87,8 +87,10 @@ esp_err_t espd_audio_init(espd_audio_t **out) {
 
   {
     /* Mute, settle I2S with zeros, then unmute at target volume (no pop on
-     * reset). */
-    enum { ESPD_AUDIO_BLOCK_SAMPLES = 64, ESPD_AUDIO_PREROLL_BLOCKS = 16 };
+     * reset). One Pd block (DEFDACBLKSIZE, see espd.c BLKSIZE) per write;
+     * 64 x 16 frames keeps the 1024-frame preroll of the old 16 x 64. */
+    enum { ESPD_AUDIO_BLOCK_SAMPLES = 16,
+           ESPD_AUDIO_PREROLL_BLOCKS = 64 };
     int16_t silence[ESPD_AUDIO_BLOCK_SAMPLES * IOCHANS];
 
     memset(silence, 0, sizeof(silence));

@@ -1,0 +1,27 @@
+Pd block size 16 (DEFDACBLKSIZE) for lower latency on BSP codec kits.
+Must match main/espd.c BLKSIZE. Apply after pd-global-perf8-and-dsp-tick-iram.patch.
+
+--- a/src/s_stuff.h
++++ b/src/s_stuff.h
+@@ -90,7 +90,7 @@
+ #define SENDDACS_YES 1
+ #define SENDDACS_SLEPT 2
+ 
+-#define DEFDACBLKSIZE 64
++#define DEFDACBLKSIZE 16
+ #define DEFDACSAMPLERATE 48000
+ 
+                     /* s_audio.c */
+--- a/src/d_ugen.c
++++ b/src/d_ugen.c
+@@ -25,6 +25,10 @@
+ 
+ extern t_class *vinlet_class, *voutlet_class, *canvas_class, *text_class;
+ 
++/* espd: Pd block size 16 (pd-blocksize-16.patch); keep in sync with s_stuff.h */
++#undef DEFDACBLKSIZE
++#define DEFDACBLKSIZE 16
++
+ EXTERN_STRUCT _vinlet;
+ EXTERN_STRUCT _voutlet;
+ 

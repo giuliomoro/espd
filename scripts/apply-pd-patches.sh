@@ -20,6 +20,7 @@ patches=(
   "pd-d_arithmetic-powf-logf.patch"
   "pd-fft-ooura-internal-ram.patch"
   "pd-midi-dynamic-queues-esp.patch"
+  "pd-blocksize-16.patch"
 )
 
 for p in "${patches[@]}"; do

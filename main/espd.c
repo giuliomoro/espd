@@ -86,7 +86,7 @@ extern void pdmain_tick(void);
 void pdmain_init(void);
 
 static espd_audio_t *s_audio;
-#define BLKSIZE 64
+#define BLKSIZE 16  /* must match Pd DEFDACBLKSIZE (patches/pd-blocksize-16.patch) */
 DRAM_ATTR float soundin[IOCHANS * BLKSIZE], soundout[IOCHANS * BLKSIZE];
 DRAM_ATTR short poodle[IOCHANS * BLKSIZE];
 

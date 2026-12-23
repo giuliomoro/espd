@@ -4,14 +4,14 @@
 #pragma once
 
 #ifndef ESPD_AUDIO_DMA_DESC_NUM_DEFAULT
-#define ESPD_AUDIO_DMA_DESC_NUM_DEFAULT 3
+#define ESPD_AUDIO_DMA_DESC_NUM_DEFAULT 2
 #endif
 #ifndef ESPD_AUDIO_DMA_FRAME_NUM_DEFAULT
-#define ESPD_AUDIO_DMA_FRAME_NUM_DEFAULT 64
+#define ESPD_AUDIO_DMA_FRAME_NUM_DEFAULT 16
 #endif
 /* Must match Pd DEFDACBLKSIZE / espd.c BLKSIZE (one I2S write per block). */
 #ifndef ESPD_AUDIO_DMA_FRAME_NUM_PD_BLOCK
-#define ESPD_AUDIO_DMA_FRAME_NUM_PD_BLOCK 64
+#define ESPD_AUDIO_DMA_FRAME_NUM_PD_BLOCK 16
 #endif
 
 /* Hard limits for runtime sample rate. Defaults come from Kconfig
